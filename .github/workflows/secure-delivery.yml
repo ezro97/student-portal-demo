@@ -1,0 +1,42 @@
+name: Secure Delivery Pipeline
+on: [push, pull_request]
+
+jobs:
+  secret-detection:
+    name: Secret Detection (Gitleaks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  static-analysis:
+    name: Static Code Analysis - SAST (Semgrep)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install semgrep
+          semgrep scan --config p/python --error
+
+  dependency-scan:
+    name: Dependency Vulnerability Scan (Trivy)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: fs
+          severity: HIGH,CRITICAL
+          exit-code: '1'
+          ignore-unfixed: true
+
+  security-gate:
+    name: Security Gate
+    needs: [secret-detection, static-analysis, dependency-scan]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "All security checks passed. Safe to release."
