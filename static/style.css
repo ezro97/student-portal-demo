@@ -1,0 +1,55 @@
+:root {
+  --ink: #1b2430;
+  --muted: #5b6676;
+  --line: #d9dee5;
+  --page: #f3f5f7;
+  --card: #ffffff;
+  --accent: #1f5fbf;
+  --accent-dark: #174a96;
+  --warn-bg: #fdf1dc;
+  --warn-ink: #7a4b00;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  color: var(--ink);
+  background: var(--page);
+  line-height: 1.55;
+}
+header { background: var(--ink); color: #fff; }
+.bar {
+  max-width: 880px; margin: 0 auto; padding: 14px 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+.brand { font-size: 1.15rem; font-weight: 700; color: #fff; text-decoration: none; }
+nav a { color: #c9d3e0; text-decoration: none; margin-left: 20px; }
+nav a:hover, nav a:focus { color: #fff; text-decoration: underline; }
+main { max-width: 880px; margin: 0 auto; padding: 32px 20px 48px; }
+h1 { font-size: 1.9rem; margin: 0 0 8px; line-height: 1.2; }
+h2 { font-size: 1.2rem; margin: 0 0 12px; }
+.lead { color: var(--muted); max-width: 60ch; margin: 0 0 24px; }
+.card {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 8px; padding: 24px; margin-bottom: 20px;
+}
+form.search { display: flex; gap: 10px; flex-wrap: wrap; }
+input[type="text"] {
+  flex: 1 1 240px; padding: 11px 12px; font-size: 1rem;
+  border: 1px solid #aab4c2; border-radius: 6px; color: var(--ink);
+}
+button, .button {
+  padding: 11px 20px; font-size: 1rem; font-weight: 600; cursor: pointer;
+  background: var(--accent); color: #fff; border: 0; border-radius: 6px; text-decoration: none;
+}
+button:hover, .button:hover { background: var(--accent-dark); }
+:focus-visible { outline: 3px solid #f0b429; outline-offset: 2px; }
+table { width: 100%; border-collapse: collapse; background: var(--card); }
+th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); }
+th { font-weight: 600; color: var(--muted); background: #eef1f5; }
+td.roll { font-family: Consolas, "Courier New", monospace; white-space: nowrap; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+.empty { color: var(--muted); }
+.note { background: var(--warn-bg); color: var(--warn-ink); padding: 10px 14px; border-radius: 6px; font-size: 0.92rem; }
+footer { max-width: 880px; margin: 0 auto; padding: 0 20px 32px; color: var(--muted); font-size: 0.88rem; }
+@media (max-width: 520px) { h1 { font-size: 1.5rem; } nav a { margin-left: 14px; } }

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Error {{ code }} - Student Portal{% endblock %}
+{% block content %}
+<h1>Error {{ code }}</h1>
+<p class="lead">{{ message }}</p>
+<p><a class="button" href="{{ url_for('home') }}">Back to search</a></p>
+{% endblock %}

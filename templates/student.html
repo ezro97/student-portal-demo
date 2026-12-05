@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Search result - Student Portal{% endblock %}
+{% block content %}
+<h1>Search result</h1>
+<p class="lead">Roll number searched: <strong>{{ roll }}</strong></p>
+{% if students %}
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Roll number</th><th>Name</th><th>Program</th><th>Semester</th></tr></thead>
+    <tbody>
+    {% for s in students %}
+      <tr><td class="roll">{{ s["roll_no"] }}</td><td>{{ s["name"] }}</td><td>{{ s["program"] }}</td><td>{{ s["semester"] }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="card empty">No student found with this roll number. Check the number and search again.</div>
+{% endif %}
+<p><a class="button" href="{{ url_for('home') }}">Search again</a></p>
+{% endblock %}

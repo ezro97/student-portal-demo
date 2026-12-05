@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Find a student record</h1>
+<p class="lead">Enter a roll number to see the student's name, program and semester.</p>
+<div class="card">
+  <form class="search" action="{{ url_for('find_student') }}" method="get">
+    <input type="text" name="roll" placeholder="Roll number, for example 23P-0001" aria-label="Roll number" required>
+    <button type="submit">Search</button>
+  </form>
+</div>
+{% endblock %}
