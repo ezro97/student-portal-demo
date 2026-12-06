@@ -1,13 +1,14 @@
-"""Student Portal - secured version."""
-import hmac
+"""Student Portal - a small Flask web app used for our DevSecOps demo.
+
+This first version is intentionally insecure so the pipeline can catch it.
+"""
 import os
 import sqlite3
 from flask import Flask, abort, render_template, request
 
 portal = Flask(__name__)
-
-# FIX 1: the token now comes from an environment variable, not from the code
-ADMIN_TOKEN = os.environ.get("ADMIN_TOKEN")
+# PROBLEM 1: a secret token is written directly in the source code
+ADMIN_TOKEN = "q7Zr4TmX9bLw2KpV8sNd5HcY3eFj6GuA"
 DATABASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "students.db")
 
 
@@ -34,17 +35,16 @@ def all_students():
 def find_student():
     roll_no = request.args.get("roll", "").strip()
     db = get_db()
-    # FIX 2: parameterized query - input is treated only as data
-    sql = "SELECT * FROM students WHERE roll_no = ?"
-    rows = db.execute(sql, (roll_no,)).fetchall()
+    # PROBLEM 2: user input is joined straight into the SQL query
+    sql = "SELECT * FROM students WHERE roll_no = '" + roll_no + "'"
+    rows = db.execute(sql).fetchall()
     db.close()
     return render_template("student.html", roll=roll_no, students=rows)
 
 
 @portal.route("/admin")
 def admin():
-    token = request.headers.get("X-Admin-Token", "")
-    if not ADMIN_TOKEN or not hmac.compare_digest(token, ADMIN_TOKEN):
+    if request.headers.get("X-Admin-Token") != ADMIN_TOKEN:
         abort(403)
     db = get_db()
     total = db.execute("SELECT COUNT(*) FROM students").fetchone()[0]
@@ -66,5 +66,5 @@ if __name__ == "__main__":
     if not os.path.exists(DATABASE):
         from setup_db import create_database
         create_database()
-    # FIX 3: debug mode switched off
-    portal.run(debug=False)
+    # PROBLEM 3: debug mode is switched on
+    portal.run(debug=True)
